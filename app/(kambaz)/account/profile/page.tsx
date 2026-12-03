@@ -1,5 +1,6 @@
 "use client";
 
+import * as client from "../client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAccountContext, type User } from "../AccountContext";
@@ -17,49 +18,61 @@ export default function Profile() {
     setProfile(currentUser);
   }, [currentUser, router]);
 
-  const signout = () => {
+  const signout = async () => {
+    await client.signout();
     setCurrentUser(null);
     router.push("/account/signin");
   };
 
+  const updateProfile = async () => {
+    if (!profile) return;
+    const user = await client.updateUser(profile);
+    setCurrentUser(user);
+  };
+
   if (!profile) return null;
   return (
-    <div id="wd-profile-screen">
-      <h3>Profile</h3>
+    <div id="wd-profile-screen" className="max-w-sm">
+      <h3 className="mb-3 text-2xl font-semibold">Profile</h3>
       <input
         id="wd-username"
+        placeholder="username"
+        className="mb-2 w-full rounded border border-neutral-300 px-3 py-2"
         value={profile.username}
         onChange={(e) => setProfile({ ...profile, username: e.target.value })}
       />
-      <br/>
       <input
         id="wd-password"
+        placeholder="password"
         type="password"
+        className="mb-2 w-full rounded border border-neutral-300 px-3 py-2"
         value={profile.password}
         onChange={(e) => setProfile({ ...profile, password: e.target.value })}
       />
-      <br/>
       <input
         id="wd-firstname"
+        placeholder="First Name"
+        className="mb-2 w-full rounded border border-neutral-300 px-3 py-2"
         value={profile.firstName}
         onChange={(e) => setProfile({ ...profile, firstName: e.target.value })}
       />
-      <br/>
       <input
         id="wd-lastname"
+        placeholder="Last Name"
+        className="mb-2 w-full rounded border border-neutral-300 px-3 py-2"
         value={profile.lastName}
         onChange={(e) => setProfile({ ...profile, lastName: e.target.value })}
       />
-      <br/>
       <input
         id="wd-email"
         type="email"
+        className="mb-2 w-full rounded border border-neutral-300 px-3 py-2"
         value={profile.email}
         onChange={(e) => setProfile({ ...profile, email: e.target.value })}
       />
-      <br/>
       <select
         id="wd-role"
+        className="mb-2 w-full rounded border border-neutral-300 px-3 py-2"
         value={profile.role}
         onChange={(e) => setProfile({ ...profile, role: e.target.value })}
       >
@@ -69,8 +82,12 @@ export default function Profile() {
         <option value="TA">TA</option>
         <option value="STUDENT">Student</option>
       </select>
-      <br/>
-      <button type="button" onClick={signout} id="wd-signout-btn">
+      <button type="button" onClick={updateProfile} id="wd-update-btn"
+        className="mb-2 block w-full rounded bg-blue-600 px-3 py-2 text-center text-white">
+        Update
+      </button>
+      <button type="button" onClick={signout} id="wd-signout-btn"
+        className="mb-2 block w-full rounded bg-red-600 px-3 py-2 text-center text-white">
         Sign out
       </button>
     </div>

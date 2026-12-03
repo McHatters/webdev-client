@@ -22,7 +22,7 @@ export default function Labs() {
         </li>
         <li>
           <Link href="/labs/lab5" id="wd-lab5-link" className="text-lg font-semibold">
-            Lab 5: Placeholder
+            Lab 5: Express REST APIs
           </Link>
         </li>
         <li>

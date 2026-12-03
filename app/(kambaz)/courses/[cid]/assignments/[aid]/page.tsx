@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import {
     useAssignmentsStore,
     type Assignment,
 } from "../../../../store/assignmentsStore";
+import * as client from "../../../client";
 
 const newAssignment: Omit<Assignment, "_id"> = {
     title: "New Assignment",
@@ -25,21 +26,44 @@ export default function AssignmentEditor() {
     const existing = useAssignmentsStore((state) => state.findAssignment(aid));
 
     const found = existing?.course === cid ? existing : undefined;
+    const setAssignments = useAssignmentsStore((state) => state.setAssignments);
     const addAssignment = useAssignmentsStore((state) => state.addAssignment);
     const updateAssignment = useAssignmentsStore((state) => state.updateAssignment);
     const [assignment, setAssignment] = useState<Omit<Assignment, "_id">>(
         found ?? { ...newAssignment, course: cid },
     );
+    const [loaded, setLoaded] = useState(isNew || !!found);
     const listPath = `/courses/${cid}/assignments`;
 
-    const save = () => {
+    useEffect(() => {
+        if (isNew || found) return;
+        client.findAssignmentsForCourse(cid).then((list: Assignment[]) => {
+            setAssignments(list);
+            const fromServer = list.find((a) => a._id === aid);
+            if (fromServer) setAssignment(fromServer);
+            setLoaded(true);
+        });
+    }, [cid, aid]);
+
+    const onAddAssignment = async () => {
+        const created = await client.createAssignmentForCourse(cid, { ...assignment, course: cid });
+        addAssignment(created);
+    };
+    const onUpdateAssignment = async (updated: Assignment) => {
+        const saved = await client.updateAssignment(updated);
+        updateAssignment(saved);
+    };
+
+    const save = async () => {
         if (isNew) {
-            addAssignment({ ...assignment, course: cid });
+            await onAddAssignment();
         } else {
-            updateAssignment({ ...assignment, _id: aid, course: cid });
+            await onUpdateAssignment({ ...assignment, _id: aid, course: cid });
         }
         router.push(listPath);
     };
+
+    if (!loaded) return null;
 
     if (!isNew && !found) {
         return (
