@@ -21,10 +21,13 @@ export default function AnchorTag() {
       <a href="https://github.com/McHatters/webdev-client" id="wd-github">
         webdev-client Github
       </a>
+      <br />
       <a href="https://github.com/McHatters/webdev-server" id="wd-server">
         webdev-server Github
       </a>
+      <br />
       <a href="https://cd-webdev-server-cs6983.onrender.com" id="wd-render">Render root URL</a>
+      <br />
     </>
   );
 }
