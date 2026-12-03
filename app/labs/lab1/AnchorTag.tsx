@@ -17,10 +17,14 @@ export default function AnchorTag() {
       <a href="https://www.reddit.com/" id="wd-your-link">
         Reddit
       </a>
-    <br />
-    <a href="https://github.com/McHatters/webdev-client" id="wd-github">
-      My GitHub
-    </a>
+      <br />
+      <a href="https://github.com/McHatters/webdev-client" id="wd-github">
+        webdev-client Github
+      </a>
+      <a href="https://github.com/McHatters/webdev-server" id="wd-server">
+        webdev-server Github
+      </a>
+      <a href="https://cd-webdev-server-cs6983.onrender.com" id="wd-render">Render root URL</a>
     </>
   );
 }
