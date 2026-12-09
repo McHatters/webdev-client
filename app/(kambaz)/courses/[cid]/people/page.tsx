@@ -7,9 +7,9 @@ import {
   emptyUser,
   useAccountContext,
   type User,
-} from "../../../../account/AccountContext";
-import { useUsersStore } from "../../../../store/usersStore";
-import * as client from "../../../../account/client";
+} from "../../../account/AccountContext";
+import { useUsersStore } from "../../../store/usersStore";
+import * as client from "../../../account/client";
 
 export default function PeopleTable() {
   const { cid } = useParams<{ cid: string }>();
