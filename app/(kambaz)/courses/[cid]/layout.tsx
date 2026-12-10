@@ -6,7 +6,7 @@ import { FaAlignJustify } from "react-icons/fa6";
 import CourseNavigation from "./Navigation";
 import Breadcrumb from "./Breadcrumb";
 import { useCoursesStore } from "../../store/coursesStore";
-import { useEnrollmentsStore } from "../../store/enrollmentsStore";
+import * as client from "../client";
 import { useAccountContext } from "../../account/AccountContext";
 
 export default function CoursesLayout({
@@ -21,20 +21,23 @@ export default function CoursesLayout({
   const [showCourseNav, setShowCourseNav] = useState(true);
   const router = useRouter();
   const { currentUser } = useAccountContext();
-  const enrollments = useEnrollmentsStore((state) => state.enrollments);
-
-  const enrolled =
-    !currentUser || // so that non-logged in users can see all courses
-    enrollments.some(
-      (enrollment) =>
-        enrollment.user === currentUser._id && enrollment.course === courseId,
-    );
+  const [enrolledIds, setEnrolledIds] = useState<string[] | null>(null);
 
   useEffect(() => {
-    if (!enrolled) router.replace("/dashboard");
-  }, [enrolled, router]);
+    if (!currentUser) return;
+    client
+      .findMyCourses()
+      .then((mine: { _id: string }[]) => setEnrolledIds(mine.map((c) => c._id)));
+  }, [currentUser]);
 
-  if (!enrolled) return null;
+  const loading = !!currentUser && enrolledIds === null;
+  const enrolled = !currentUser || (enrolledIds ?? []).includes(courseId);
+
+  useEffect(() => {
+    if (!loading && !enrolled) router.replace("/dashboard");
+  }, [loading, enrolled, router]);
+
+  if (loading || !enrolled) return null;
 
   return (
     <div id="wd-courses">
