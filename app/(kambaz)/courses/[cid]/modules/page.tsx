@@ -38,8 +38,8 @@ export default function Modules() {
   };
 
   const onUpdateModule = async (module: CourseModule) => {
-    const saved = await client.updateModule(module);
-    updateModule(saved);
+    await client.updateModule(module);
+    updateModule(module);
   };
 
   return (
@@ -52,7 +52,7 @@ export default function Modules() {
             title={
               module.editing ? (
                 <input
-                  className="w-1/2 rounded border border-neutral-300 px-2 py-1 text-base"
+                  className="w-[32rem] max-w-full rounded border border-neutral-300 px-2 py-1 text-base"
                   defaultValue={module.name}
                   onChange={(e) => updateModule({ ...module, name: e.target.value })}
                   onKeyDown={(e) => {

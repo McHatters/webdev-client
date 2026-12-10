@@ -66,6 +66,7 @@ export default function Profile() {
       <input
         id="wd-email"
         type="email"
+        placeholder="Email@example.com"
         className="mb-2 w-full rounded border border-neutral-300 px-3 py-2"
         value={profile.email}
         onChange={(e) => setProfile({ ...profile, email: e.target.value })}
