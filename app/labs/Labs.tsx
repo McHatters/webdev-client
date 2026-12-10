@@ -26,6 +26,11 @@ export default function Labs() {
           </Link>
         </li>
         <li>
+          <Link href="/labs/lab6" id="wd-lab6-link" className="text-lg font-semibold">
+            Lab 6: MongoDB with Mongoose
+          </Link>
+        </li>
+        <li>
           <Link href="/" id="wd-kambaz-link" className="text-lg font-semibold">
             Kambaz Homepage
           </Link>
