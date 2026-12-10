@@ -6,6 +6,7 @@ import { FaPlus, FaSearch } from "react-icons/fa";
 import AssignmentItem from "./AssignmentItem";
 import { useAssignmentsStore } from "../../../store/assignmentsStore";
 import * as client from "../../client";
+import { isFaculty, useAccountContext } from "../../../account/AccountContext";
 
 export default function Assignments() {
   const { cid } = useParams<{ cid: string }>();
@@ -14,6 +15,7 @@ export default function Assignments() {
   const assignments = useAssignmentsStore((state) => state.assignments);
   const setAssignments = useAssignmentsStore((state) => state.setAssignments);
   const deleteAssignment = useAssignmentsStore((state) => state.deleteAssignment);
+  const faculty = isFaculty(useAccountContext().currentUser);
 
   const load = async () => {
     setAssignments(await client.findAssignmentsForCourse(courseId));
@@ -37,7 +39,7 @@ export default function Assignments() {
             className="rounded border py-1.5 pr-3 pl-9 text-sm"
           />
         </div>
-        <div className="flex gap-2">
+        {faculty && <div className="flex gap-2">
           <button
             id="wd-add-assignment-group"
             type="button"
@@ -53,7 +55,7 @@ export default function Assignments() {
           >
             <FaPlus /> Assignment
           </button>
-        </div>
+        </div>}
       </div>
       <h3
         id="wd-assignments-title"
@@ -74,7 +76,7 @@ export default function Assignments() {
             cid={cid}
             aid={assignment._id}
             title={assignment.title}
-            onDelete={onDeleteAssignment}
+            onDelete={faculty ? onDeleteAssignment : undefined}
             details={`Multiple Modules | Not available until ${assignment.available} | Due ${assignment.due} | ${assignment.points} pts`}
           />
         ))}

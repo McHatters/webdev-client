@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import * as coursesClient from "../courses/client";
-import { useAccountContext } from "../account/AccountContext";
+import { isFaculty, useAccountContext } from "../account/AccountContext";
 import { type Course } from "../store/coursesStore";
 
 export default function CourseCard({
@@ -18,6 +18,7 @@ export default function CourseCard({
   onDelete: () => void;
 }) {
   const { currentUser } = useAccountContext();
+  const faculty = isFaculty(currentUser);
   const enrolled = currentUser
     ? enrolledIds.includes(course._id)
     : null;
@@ -66,6 +67,7 @@ export default function CourseCard({
           >
             Go
           </button>
+          {faculty && (<>
           <button
             type="button"
             id="wd-edit-course-click"
@@ -88,6 +90,7 @@ export default function CourseCard({
           >
             Delete
           </button>
+          </>)}
           {enrolled !== null && (
             <button
               type="button"

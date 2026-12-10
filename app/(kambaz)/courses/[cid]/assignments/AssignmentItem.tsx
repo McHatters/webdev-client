@@ -9,7 +9,7 @@ export default function AssignmentItem({
   aid: string;
   title: string;
   details: string;
-  onDelete: (assignmentId: string) => void;
+  onDelete?: (assignmentId: string) => void;
 }) {
   const [confirming, setConfirming] = useState(false);
   return (
@@ -24,13 +24,15 @@ export default function AssignmentItem({
         </Link>
         <div className="mt-1 text-sm text-neutral-600">{details}</div>
       </div>
-      <FaTrash
-        className="ml-auto mt-1 shrink-0 cursor-pointer text-red-600"
-        onClick={() => setConfirming(true)}
-        title="Delete assignment"
-        id={`wd-delete-assignment-${aid}`}
-      />
-      {confirming && (
+      {onDelete && (
+        <FaTrash
+          className="ml-auto mt-1 shrink-0 cursor-pointer text-red-600"
+          onClick={() => setConfirming(true)}
+          title="Delete assignment"
+          id={`wd-delete-assignment-${aid}`}
+        />
+      )}
+      {confirming && onDelete && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
           id="wd-delete-assignment-dialog"

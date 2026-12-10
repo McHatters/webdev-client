@@ -8,6 +8,7 @@ import {
     type Assignment,
 } from "../../../../store/assignmentsStore";
 import * as client from "../../../client";
+import { isFaculty, useAccountContext } from "../../../../account/AccountContext";
 
 const newAssignment: Omit<Assignment, "_id"> = {
     title: "New Assignment",
@@ -34,6 +35,7 @@ export default function AssignmentEditor() {
     );
     const [loaded, setLoaded] = useState(isNew || !!found);
     const listPath = `/courses/${cid}/assignments`;
+    const faculty = isFaculty(useAccountContext().currentUser);
 
     useEffect(() => {
         if (isNew || found) return;
@@ -239,12 +241,12 @@ export default function AssignmentEditor() {
                     id="wd-cancel"
                     onClick={() => router.push(listPath)}
                     className="inline-flex items-center gap-1 rounded border px-3 py-1.5 text-sm">Cancel</button>
-                <button
+                {faculty && <button
                     type="button"
                     id="wd-save"
                     onClick={save}
                     className="inline-flex items-center gap-1 rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
-                >Save</button>
+                >Save</button>}
             </div>
         </div>
     );
