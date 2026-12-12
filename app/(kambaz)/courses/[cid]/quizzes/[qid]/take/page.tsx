@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { FaPencilAlt } from "react-icons/fa";
 import axios from "axios";
 import { isFaculty, useAccountContext } from "../../../../../account/AccountContext";
@@ -25,9 +25,9 @@ export default function TakeQuizPage() {
 function TakeQuiz() {
   const { cid, qid } = useParams<{ cid: string; qid: string }>();
   const searchParams = useSearchParams();
+  const router = useRouter();
   const { currentUser } = useAccountContext();
   const faculty = isFaculty(currentUser);
-  // Faculty always take quizzes in preview mode, so their answers are never saved.
   const preview = faculty;
   const startNew = searchParams.get("new") === "1";
 
@@ -39,10 +39,10 @@ function TakeQuiz() {
   const [unlocked, setUnlocked] = useState(false);
   const [current, setCurrent] = useState(0);
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     client.findQuizById(qid).then((loaded: Quiz) => {
-      // Shuffle multiple choice answers once, when the quiz loads.
       if (loaded.shuffleAnswers) {
         loaded.questions = loaded.questions.map((q) => ({
           ...q,
@@ -54,7 +54,6 @@ function TakeQuiz() {
     if (currentUser && !faculty) {
       client.findMyQuizAttempts(qid).then(({ count, last }: { count: number; last: Attempt | null }) => {
         setAttemptCount(count);
-        // Coming back without starting a new attempt shows the last attempt, read-only.
         if (!startNew && last) {
           setAnswers(last.answers);
           setResult(last);
@@ -73,15 +72,21 @@ function TakeQuiz() {
 
   const submit = async () => {
     setError("");
+    setSubmitting(true);
     try {
       if (preview) {
         setResult(await client.gradeQuizPreview(qid, answers));
       } else {
         const attempt = await client.submitQuizAttempt(qid, answers, accessCode);
+        if (quiz.showCorrectAnswers === "NEVER") {
+          router.push(`/courses/${cid}/quizzes/${qid}`);
+          return;
+        }
         setAttemptCount(attempt.attempt);
         setResult(attempt);
       }
     } catch (e) {
+      setSubmitting(false);
       setError(axios.isAxiosError(e) ? e.response?.data?.message ?? e.message : "Unable to submit");
     }
   };
@@ -143,8 +148,8 @@ function TakeQuiz() {
           )}
           {!submitted && (
             <div className="flex justify-end">
-              <button type="button" id="wd-submit-quiz" onClick={submit}
-                className="rounded bg-red-600 px-4 py-2 text-white">
+              <button type="button" id="wd-submit-quiz" onClick={submit} disabled={submitting}
+                className="rounded bg-red-600 px-4 py-2 text-white disabled:opacity-50">
                 Submit Quiz
               </button>
             </div>

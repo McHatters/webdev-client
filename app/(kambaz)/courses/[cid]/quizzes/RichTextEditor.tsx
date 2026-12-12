@@ -3,8 +3,6 @@
 import { useEffect, useRef } from "react";
 import { FaBold, FaItalic, FaListUl, FaUnderline } from "react-icons/fa";
 
-// Small WYSIWYG editor: a contentEditable box with formatting buttons.
-// Used like a textarea: value is HTML, onChange receives HTML.
 export default function RichTextEditor({
   id,
   value,
@@ -16,7 +14,6 @@ export default function RichTextEditor({
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
-  // Only push outside changes into the box, so typing doesn't move the cursor.
   useEffect(() => {
     if (ref.current && ref.current.innerHTML !== value) {
       ref.current.innerHTML = value;

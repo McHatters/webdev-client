@@ -36,7 +36,6 @@ export type Quiz = {
   questions: Question[];
 };
 
-// answers: { [questionId]: choiceId | boolean | string }
 export type Answers = Record<string, string | boolean>;
 
 export type Attempt = {
@@ -94,14 +93,11 @@ export const newQuestion = (): Question => ({
 export const totalPoints = (quiz: { questions: Question[] }) =>
   quiz.questions.reduce((sum, q) => sum + (Number(q.points) || 0), 0);
 
-// Today's local date as YYYY-MM-DD, the same format as <input type="date">.
 const today = () => new Date().toLocaleDateString("en-CA");
 
 export const formatDate = (date?: string) =>
   date ? new Date(`${date}T00:00:00`).toLocaleDateString() : "—";
 
-// "Closed" after the Until date, "Available" between Available and Until,
-// "Not available until <date>" before the Available date.
 export const availability = (quiz: Quiz) => {
   if (quiz.available && today() < quiz.available) {
     return `Not available until ${formatDate(quiz.available)}`;

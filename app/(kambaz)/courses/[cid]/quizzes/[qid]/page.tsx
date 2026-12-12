@@ -58,9 +58,11 @@ export default function QuizDetails() {
           <p className="mt-4">
             Last attempt: <b>{attempts.last.score}/{attempts.last.total}</b> on{" "}
             {new Date(attempts.last.submittedAt).toLocaleString()}.{" "}
-            <Link href={`${base}/take`} id="wd-view-last-attempt" className="text-red-600">
-              View your answers
-            </Link>
+            {quiz.showCorrectAnswers !== "NEVER" && (
+              <Link href={`${base}/take`} id="wd-view-last-attempt" className="text-red-600">
+                View your answers
+              </Link>
+            )}
           </p>
         )}
       </div>

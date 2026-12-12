@@ -19,7 +19,6 @@ export const emptyUser: User = {
   totalActivity: "",
 };
 
-// Same rule as the server's isFaculty check.
 export const isFaculty = (user: { role?: string } | null) =>
   !!user && (user.role === "FACULTY" || user.role === "ADMIN");
 

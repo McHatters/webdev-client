@@ -18,9 +18,6 @@ export default function Dashboard() {
   const { currentUser } = useAccountContext();
   const faculty = isFaculty(currentUser);
   const [showAll, setShowAll] = useState(false);
-  // Signed-in users only see their own courses: faculty see the courses they
-  // created (creating a course enrolls its creator), students their enrollments.
-  // Anyone signed in can switch to All Courses to enroll in more.
   const shown = currentUser && !showAll
     ? courses.filter((c) => enrolledIds.includes(c._id))
     : courses;
