@@ -165,7 +165,7 @@ function TakeQuiz() {
           </Link>
         )}
         <Link href={`/courses/${cid}/quizzes/${qid}`} className="rounded border border-neutral-300 px-3 py-1.5 text-neutral-900 no-underline">
-          Back to Quiz
+          Back to Quizzes
         </Link>
       </div>
     </div>
