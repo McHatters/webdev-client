@@ -57,6 +57,10 @@ export default function Signin() {
       <Link href="/account/signup" id="wd-signup-link">
         Sign up
       </Link>
+      <Link href="/account/signin/final" id="wd-final-sources-link"
+        className="mt-8 block">
+        Final Project Info Link
+      </Link>
     </div>
   );
 }
